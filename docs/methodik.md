@@ -8,6 +8,42 @@ Biomethan-BHKW ihre feste elektrische Jahresenergiemenge mit anderer Leistung un
 Der Anlagenpark ist der heutige (MaStR-Stand laut `manifest.json`), das Wetter das eines gewählten
 Jahres. Ein Lauf ist also **keine Nachrechnung** des historischen Jahres.
 
+## Datenfluss
+
+```mermaid
+flowchart TD
+    Q1["<b>Marktstammdatenregister</b><br/>Anlagen, Leistung"]
+    Q2["<b>Netzbetreiber</b><br/>Einspeisung 2025"]
+    Q3["<b>SMARD</b><br/>Last, Wind, Sonne,<br/>Wasserkraft"]
+    Q4["<b>Ämter, BKG</b><br/>Einwohner, Verbrauch,<br/>Grenzen"]
+
+    A["<b>Aufbereitung</b><br/>aufbereitung.py"]
+    D[("<b>Datenpaket</b><br/>Summen je Kreis<br/>und Gemeinde,<br/>Verläufe je Jahr")]
+    W["<b>Webtool</b><br/>web/index.html"]
+    P["<b>Simulation</b><br/>start_simulation.py"]
+    B["Ergebnis im Browser"]
+    E["Tabellen und Diagramme"]
+
+    Q1 & Q2 & Q3 & Q4 --> A
+    A --> D
+    D --> W --> B
+    D --> P --> E
+
+    classDef quelle fill:#e5e7f5,stroke:#333966,color:#1d1d1b
+    classDef schritt fill:#0014a0,stroke:#8c9be0,color:#ffffff
+    classDef daten fill:#b2e8f7,stroke:#0014a0,color:#1d1d1b
+    class Q1,Q2,Q3,Q4 quelle
+    class A,W,P schritt
+    class D,B,E daten
+```
+
+1. **Aufbereitung:** `aufbereitung.py` ordnet jede Anlage ihrem Kreis und ihrer Gemeinde zu, verknüpft sie mit der eingespeisten Menge
+   (`einspeisung.py`, `weitere_erneuerbare.py`), verteilt den Strombedarf (`strombedarf.py`) und bildet die Verläufe je Wetterjahr. Von Hand
+   gepflegte Werte kommen aus `eingaben/`.
+2. **Datenpaket:** Summen und Verläufe als CSV-Dateien in `datenpaket/`. `webdaten.py` schreibt daraus die Daten des Webtools (`web/daten/`).
+3. **Rechnung:** Webtool (`web/kern.js`) und Simulation (`simulation.py`) nutzen dieselbe Methode. `tests/test_web.py` prüft, dass beide zum
+   gleichen Ergebnis kommen.
+
 ## Residuallast
 
 ```

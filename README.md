@@ -42,6 +42,38 @@ Prüfungen und Quellen: [docs/methodik.md](docs/methodik.md).
 **Grenzen:** Das Modell kennt das ganze Jahr im Voraus, die Ergebnisse zeigen den besten Fall. Verläufe für Last, Wind, Sonne und Wasserkraft
 sind bundesweite Mittel. Netzengpässe, Stromhandel, Wärme und Kosten fehlen. Für die Netzplanung ist das Werkzeug nicht geeignet.
 
+## Datenfluss
+
+```mermaid
+flowchart TD
+    Q1["<b>Marktstammdatenregister</b><br/>Anlagen, Leistung"]
+    Q2["<b>Netzbetreiber</b><br/>Einspeisung 2025"]
+    Q3["<b>SMARD</b><br/>Last, Wind, Sonne,<br/>Wasserkraft"]
+    Q4["<b>Ämter, BKG</b><br/>Einwohner, Verbrauch,<br/>Grenzen"]
+
+    A["<b>Aufbereitung</b><br/>aufbereitung.py"]
+    D[("<b>Datenpaket</b><br/>Summen je Kreis<br/>und Gemeinde,<br/>Verläufe je Jahr")]
+    W["<b>Webtool</b><br/>web/index.html"]
+    P["<b>Simulation</b><br/>start_simulation.py"]
+    B["Ergebnis im Browser"]
+    E["Tabellen und Diagramme"]
+
+    Q1 & Q2 & Q3 & Q4 --> A
+    A --> D
+    D --> W --> B
+    D --> P --> E
+
+    classDef quelle fill:#e5e7f5,stroke:#333966,color:#1d1d1b
+    classDef schritt fill:#0014a0,stroke:#8c9be0,color:#ffffff
+    classDef daten fill:#b2e8f7,stroke:#0014a0,color:#1d1d1b
+    class Q1,Q2,Q3,Q4 quelle
+    class A,W,P schritt
+    class D,B,E daten
+```
+
+Webtool und Simulation rechnen mit demselben Datenpaket und derselben Methode. Beide laufen ohne Aufbereitung, denn das fertige Datenpaket
+liegt im Repository.
+
 ## Aufbau
 
 | Pfad | Zweck |

@@ -1,5 +1,9 @@
 # Änderungsprotokoll
 
+## Unveröffentlicht
+
+- Flowchart des Datenflusses in README und Methodik.
+
 ## [0.7.2] – 2026-12-30
 
 ### Neu
