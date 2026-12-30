@@ -1,0 +1,24 @@
+# Wasserkraftwerke über 5 MW, deren Strom Deutschland mit einem Nachbarland teilt. Im MaStR stehen sie meist mit voller Leistung.
+# anteil_deutschland: Anteil am erzeugten Strom. leistung_gesamt_mw: nur eintragen, wenn im MaStR nicht alle Maschinen stehen.
+# gemeinde: nur eintragen, wenn der MaStR einen Standort im Ausland nennt (deutsche Nachbargemeinde).
+# Quellen: BMU2010 = Potentialermittlung für den Ausbau der Wasserkraftnutzung in Deutschland, September 2010, Tab. 3-6;
+#   UVEK2003 = Konzession Albbruck-Dogern, https://www.admin.ch/gov/de/start/dokumentation/medienmitteilungen.msg-id-1376.html;
+#   EC2011 = https://www.energie-chronik.de/110914.htm; OÖN = Oberösterreichische Nachrichten, https://www.nachrichten.at (art70,3438055);
+#   ÖBK = Österreichisch-Bayerische Kraftwerke AG, 47 % an Nußdorf, davon die Hälfte Österreich, https://www.aeiou.at/aeiou.encyclop.o/o671328.htm
+eeg_nummer,name,anteil_deutschland,leistung_gesamt_mw,gemeinde,nachbar,quelle
+EEG908216734972,Reckingen,0.5,,,Schweiz,BMU2010
+EEG951300203045,Albbruck-Dogern Kanalkraftwerk,0.46,,,Schweiz,UVEK2003
+EEG974441191408,Albbruck-Dogern Wehrkraftwerk,0.46,,,Schweiz,UVEK2003
+EEG996296473560,Laufenburg,0.5,,08337066,Schweiz,BMU2010
+EEG947912271251,Säckingen,0.5,,,Schweiz,BMU2010
+EEG982774650912,Ryburg-Schwörstadt,0.5,112.6,,Schweiz,"BMU2010; MaStR nennt 3 von 4 Maschinen zu je 28,15 MW"
+EEG947273680815,Rheinfelden,0.5,,08336069,Schweiz,EC2011
+EEG966084809581,Iffezheim Maschinen 1 bis 4,0.5,,,Frankreich,BMU2010
+EEG917885624385,Iffezheim Maschine 5,0.5,,,Frankreich,BMU2010
+EEG989364292453,Oberaudorf-Ebbs,0.5,,,Österreich,OÖN
+EEG972810334869,Nußdorf,0.765,,,Österreich,ÖBK
+EEG983791031616,Braunau-Simbach,0.5,,,Österreich,OÖN
+EEG926277825330,Ering-Frauenstein,0.5,,,Österreich,OÖN
+EEG978391427068,Egglfing-Obernberg,0.5,,,Österreich,OÖN
+EEG914864158084,Passau-Ingling,0.5,,,Österreich,OÖN
+EEG915500530400,Jochenstein,0.5,,,Österreich,OÖN

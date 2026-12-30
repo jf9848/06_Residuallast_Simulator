@@ -1,0 +1,15 @@
+name: residuallast-simulator
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - numpy
+  - pandas
+  - matplotlib
+  - geopandas>=1.0     # nur aufbereitung.py
+  - pyogrio            # nur aufbereitung.py
+  - openpyxl           # nur aufbereitung.py
+  - pypdf              # nur aufbereitung.py
+  - scipy              # nur Tests
+  - pytest
+  - spyder-kernels

@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.png binary
+*.woff2 binary
+# Erzeugte Dateien: in Diffs und in der Sprachstatistik ausblenden
+web/daten/*.js -diff linguist-generated
+datenpaket/** -diff linguist-generated

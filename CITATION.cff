@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "Wenn du dieses Werkzeug nutzt, zitiere es bitte wie folgt."
+type: software
+title: "Residuallast-Simulator"
+abstract: "Wie verändert sich die Residuallast einer Region aus Landkreisen oder Gemeinden, wenn Biogas- und Biomethan-BHKW dieselbe Energiemenge mit mehr Leistung in weniger Stunden erzeugen?"
+authors:
+  - family-names: "Föcker"
+    given-names: "Jannik"
+version: 0.7.2
+date-released: 2026-12-30
+keywords:
+  - Residuallast
+  - Biogas
+  - Flexibilisierung
+  - Marktstammdatenregister

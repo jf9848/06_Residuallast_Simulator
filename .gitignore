@@ -1,0 +1,27 @@
+# Python und Editoren
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+.venv/
+.spyproject/
+.vscode/
+.idea/
+
+# Downloads und Zwischenstände (mehrere hundert MB, lädt aufbereitung.py neu) und Ergebnisse
+/daten/
+/ergebnisse/
+/_to_delete/
+
+# Datenpaket: Einzelanlagen und Flächen entstehen mit aufbereitung.py, im Repository stehen nur Summen je Kreis und Gemeinde
+/datenpaket/bhkw.csv
+/datenpaket/*.geojson
+
+# Nur mit Freigabe bzw. Lizenz der Hochschule: Logo und Hausschrift
+/web/logo/
+/web/schrift/*[Bb]rown*
+
+# Zugangsdaten und Betriebssystem
+.env
+.DS_Store
+Thumbs.db

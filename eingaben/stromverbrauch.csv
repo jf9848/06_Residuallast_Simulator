@@ -1,0 +1,4 @@
+# Optional: gemessener oder amtlicher Jahresstromverbrauch je Kreis (GWh). Mehrere Kreise mit + verbinden, wenn
+# nur eine Summe vorliegt. Kreise ohne Eintrag erhalten den Anteil an der Netzlast Deutschland nach Sektoren (strombedarf.py).
+# Beispiel (ohne # am Anfang eintragen):  01001+01002,1234.5,Kurzbezeichnung der Quelle,2024
+ags,verbrauch_gwh,quelle_kurz,bezugsjahr

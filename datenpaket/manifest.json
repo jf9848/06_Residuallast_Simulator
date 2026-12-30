@@ -1,0 +1,86 @@
+{
+  "erstellt": "2026-12-30T12:00:20",
+  "mastr_stand": "2026-12-08",
+  "wetterjahre": {
+    "2019": {
+      "viertelstunden": 35040,
+      "wind_volllaststunden": 1901,
+      "pv_volllaststunden": 957,
+      "netzlast_twh": 497.4
+    },
+    "2020": {
+      "viertelstunden": 35136,
+      "wind_volllaststunden": 1926,
+      "pv_volllaststunden": 970,
+      "netzlast_twh": 485.4
+    },
+    "2021": {
+      "viertelstunden": 35040,
+      "wind_volllaststunden": 1628,
+      "pv_volllaststunden": 886,
+      "netzlast_twh": 504.6
+    },
+    "2022": {
+      "viertelstunden": 35040,
+      "wind_volllaststunden": 1782,
+      "pv_volllaststunden": 962,
+      "netzlast_twh": 482.3
+    },
+    "2023": {
+      "viertelstunden": 35040,
+      "wind_volllaststunden": 2006,
+      "pv_volllaststunden": 823,
+      "netzlast_twh": 458.4
+    },
+    "2024": {
+      "viertelstunden": 35136,
+      "wind_volllaststunden": 1817,
+      "pv_volllaststunden": 771,
+      "netzlast_twh": 465.5
+    },
+    "2025": {
+      "viertelstunden": 35040,
+      "wind_volllaststunden": 1628,
+      "pv_volllaststunden": 763,
+      "netzlast_twh": 465.8
+    }
+  },
+  "kreise": 401,
+  "gemeinden": 10939,
+  "ohne_kreis": {
+    "wind_mw": 0.0,
+    "pv_mw": 34.0,
+    "bhkw_mw": 0.0
+  },
+  "ohne_gemeinde": {
+    "wind_mw": 40.8,
+    "pv_mw": 34.9,
+    "biogas_mw": 7.4,
+    "biomethan_mw": 0.0,
+    "einwohner": 0
+  },
+  "industriestrom_geheim": [
+    "03102",
+    "03103",
+    "03157",
+    "03359",
+    "03402",
+    "03405",
+    "03455",
+    "03462"
+  ],
+  "annahmen": {
+    "gasmenge": "eingespeiste Menge 2025 je Anlage, wahlweise höchste geförderte Menge nach EEG",
+    "weitere": "Wasserkraft, feste und flüssige Biomasse, Abfall, Klär- und Deponiegas, Geothermie: Einspeisung 2025",
+    "profile": "bundesmittlere Kapazitätsfaktoren, Nettonennleistung laut MaStR",
+    "last": "Verbrauch laut eingaben/stromverbrauch.csv, sonst Anteil an der Netzlast nach Sektoren (strombedarf.py)"
+  },
+  "quellen": [
+    "MaStR © Bundesnetzagentur, dl-de/by-2-0",
+    "Bundesnetzagentur | SMARD.de, CC BY 4.0",
+    "EEG-Bewegungsdaten © 50Hertz, Amprion, TenneT, TransnetBW (netztransparenz.de)",
+    "Industriestrom und Erwerbstätige je Kreis: Statistische Ämter des Bundes und der Länder; Sektorsummen: BDEW",
+    "VG250 © GeoBasis-DE / BKG",
+    "Einwohner: Statistisches Bundesamt, GV-ISys, 31.12.2024"
+  ]
+}

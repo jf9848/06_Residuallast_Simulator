@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wann springt Biogas ein?</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- Logo: die offizielle Datei der Hochschule als logo/fh-muenster.svg ablegen und diese Zeile einkommentieren
+<div class="marke"><div class="breit"><img src="logo/fh-muenster.svg" alt="FH Münster"></div></div>
+-->
+<header>
+  <div class="breit">
+    <h1>Wann springt Biogas ein?</h1>
+    <p>Reichen Wind, Sonne und andere Erneuerbare nicht aus, entsteht eine Stromlücke. Biogasanlagen können ihr Gas sammeln und genau dann Strom erzeugen. Wähle deine Region und probiere aus, was das bringt.</p>
+  </div>
+</header>
+
+<main>
+<section class="werkzeug breit" aria-label="Region und Einstellungen">
+  <div class="region">
+    <h2>Deine Region</h2>
+    <fieldset class="schalter"><legend>Auswahl nach</legend>
+      <input type="radio" name="ebene" id="ebene-k" checked><label for="ebene-k">Landkreisen</label><input type="radio" name="ebene" id="ebene-g"><label for="ebene-g">Gemeinden</label>
+    </fieldset>
+    <form id="suche">
+      <label for="feld" id="such-text">Landkreis oder Stadt suchen</label>
+      <div class="zeile"><input id="feld" list="liste" autocomplete="off" placeholder="zum Beispiel Borken"><button type="submit">Hinzufügen</button></div>
+      <datalist id="liste"></datalist>
+    </form>
+    <div class="karte">
+      <svg id="karte" role="group" aria-label="Karte zur Auswahl der Region. Alternativ das Suchfeld benutzen."></svg>
+      <div class="zoom"><button type="button" id="nah" aria-label="Karte vergrößern">+</button><button type="button" id="fern" aria-label="Karte verkleinern">−</button><button type="button" id="alles">Deutschland</button><button type="button" id="auswahl-zoom">Auswahl</button></div>
+    </div>
+    <p id="kreisinfo" class="klein"></p>
+    <p id="meldung" role="alert"></p>
+    <div id="gewaehlt" role="group" aria-label="Gewählte Region"></div>
+    <button type="button" id="von-vorn">Neu beginnen</button>
+    <p id="bedarf-hinweis" class="klein" hidden></p>
+  </div>
+
+  <div class="einstellungen">
+    <h2>Deine Einstellungen</h2>
+    <div class="regler">
+      <div>
+        <label for="jahr">Wetter aus dem Jahr</label>
+        <select id="jahr"></select>
+        <p class="klein">Anlagen von heute; Wind, Sonne und Wasser wie damals.</p>
+      </div>
+      <div>
+        <label for="speicher">Gasspeicher <output id="speicher-o"></output></label>
+        <input type="range" id="speicher" min="12" max="128" step="1" value="24">
+        <p class="klein">So lange können die Anlagen Gas sammeln, bis der Speicher voll ist.</p>
+      </div>
+      <div>
+        <label for="biogas-m">Gasmenge Biogas <output id="biogas-m-o"></output></label>
+        <input type="range" id="biogas-m" min="-20" max="20" step="1" value="0">
+        <p class="klein" id="biogas-m-t"></p>
+      </div>
+      <div>
+        <label for="biogas">Laufzeit Biogas <output id="biogas-o"></output></label>
+        <input type="range" id="biogas" min="1000" max="8700" step="1">
+        <p class="klein" id="biogas-t"></p>
+      </div>
+      <div>
+        <label for="biomethan-m">Gasmenge Biomethan <output id="biomethan-m-o"></output></label>
+        <input type="range" id="biomethan-m" min="-20" max="20" step="1" value="0">
+        <p class="klein" id="biomethan-m-t"></p>
+      </div>
+      <div>
+        <label for="biomethan">Laufzeit Biomethan <output id="biomethan-o"></output></label>
+        <input type="range" id="biomethan" min="300" max="8300" step="1">
+        <p class="klein" id="biomethan-t"></p>
+      </div>
+    </div>
+    <div class="haken">
+      <input type="checkbox" id="batterie-an"><label for="batterie-an">Große Batteriespeicher mitrechnen</label>
+      <p class="klein" id="batterie-an-text"></p>
+    </div>
+    <p class="klein merke">Das ganze Gas wird immer verbraucht. Kürzere Laufzeit heißt deshalb: mehr Motorleistung, die in weniger Stunden dieselbe elektrische Energiemenge liefert. Änderst du nur die Gasmenge, laufen die heutigen Motoren länger oder kürzer. Biomethan-Motoren laufen nie länger als gefördert. Reicht das nicht, kommt Leistung dazu.</p>
+    <button type="button" id="heute">Alles wie heute</button>
+  </div>
+
+  <div class="ergebnis">
+    <p id="befund" aria-live="polite">Die Daten werden geladen …</p>
+    <div id="balken"></div>
+    <div class="indikatoren">
+      <div class="indikator" id="indikator">
+        <h3>Überbauung des Anlagenparks</h3>
+        <p class="ind-zahl"><output id="ind-zahl" for="biogas-m biogas biomethan-m biomethan"></output></p>
+        <div class="ind-skala" id="ind-skala" aria-hidden="true"></div>
+        <p class="ind-teile" id="ind-teile"></p>
+        <p id="ind-text"></p>
+        <p><a href="#ueberbauung">Was heißt Überbauung?</a></p>
+      </div>
+      <div class="indikator hell" id="deckung">
+        <h3>Strombedarf gedeckt aus Erneuerbaren</h3>
+        <div class="deck-zahlen"><p>Ohne Biogas<output id="deck-ohne"></output></p><p>Mit Biogas<output id="deck-mit"></output></p><p hidden>Mit Batterien<output id="deck-batt"></output></p></div>
+        <div class="deck-balken" id="deck-balken" aria-hidden="true"></div>
+        <p id="deck-text"></p>
+        <p id="deck-jahr"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="feld">
+  <div class="breit">
+    <h2>Diese Anlagen stehen heute in der Region</h2>
+    <p class="text" id="anlagen-text"></p>
+    <div id="anlagen"></div>
+    <div id="aufteilung"></div>
+    <details><summary>Alle Werte als Tabelle</summary><div class="scroll hoch"><table id="anlagen-tabelle"></table></div></details>
+    <h3 id="weitere-titel">Weitere erneuerbare Energien</h3>
+    <p class="text">Neben Wind und Sonne liefern auch diese Anlagen Strom. Er verkleinert die Stromlücke und zählt beim gedeckten Strombedarf mit.</p>
+    <div class="scroll"><table id="weitere"></table></div>
+    <p class="text" id="weitere-text"></p>
+    <div id="batterien" hidden>
+      <h3>Batteriespeicher</h3>
+      <p class="text">Batterien erzeugen keinen Strom. Sie nehmen ihn auf und geben ihn später wieder ab. Deshalb stehen sie hier getrennt von den Erzeugern. Speicher über 1 MWh kannst du in den Einstellungen mitrechnen lassen.</p>
+      <div id="batterie-kacheln"></div>
+      <p class="text" id="batterie-text"></p>
+    </div>
+  </div>
+</section>
+
+<section class="breit">
+  <h2>Das ganze Jahr im Verlauf</h2>
+  <p class="text">Die Linie zeigt den Mittelwert jedes Tages. Die helle Fläche reicht vom kleinsten bis zum größten Wert des Tages. Die Zeilen haben verschiedene Skalen, nur die beiden Stromlücken sind direkt vergleichbar. Tippe auf einen Tag, um seine Woche genauer zu sehen.</p>
+  <div class="bild"><svg id="jahresbild" role="img" aria-label="Jahresverlauf von Strombedarf, Sonne, Wind, Motoren und Stromlücke"></svg><div class="tipp" id="jahres-tipp" hidden></div></div>
+</section>
+
+<section class="feld">
+  <div class="breit">
+    <h2 id="wochentitel">Eine Woche im Detail</h2>
+    <p class="text">Über der Nulllinie fehlt Strom, darunter gibt es zu viel. Die farbigen Flächen zeigen, wann die Motoren laufen. Ist der Speicher leer, können sie nur noch so viel Gas verbrauchen, wie gerade nachkommt.</p>
+    <div class="knoepfe"><button type="button" id="vor">Woche zurück</button><button type="button" id="nach">Woche vor</button><button type="button" id="w-max">Größte Lücke</button><button type="button" id="w-min">Größter Überschuss</button></div>
+    <div class="legende" id="legende"></div>
+    <div class="bild"><svg id="woche" role="img" aria-label="Stromlücke und Speicherfüllstand im Wochenverlauf"></svg><div class="tipp" id="woche-tipp" hidden></div></div>
+  </div>
+</section>
+
+<section class="breit">
+  <h2 id="ueberbauung">Was heißt Überbauung?</h2>
+  <p class="text">Eine Biogasanlage bekommt jeden Tag etwa gleich viel Gas. Mit einfacher Leistung muss sie rund um die Uhr laufen, um es zu verbrauchen. Hat sie mehr Leistung, als dafür nötig wäre, nennt man das Überbauung. Bei doppelter Leistung reicht die halbe Laufzeit, bei vierfacher Leistung ein Viertel. Die Anlage kann ihr Gas also sammeln und dann verbrauchen, wenn Strom fehlt.</p>
+  <div id="ueber-bild"></div>
+  <p class="text">Jedes Feld steht für eine Stunde Betrieb mit einfacher Leistung. In allen drei Bildern sind es 24 Felder, also dieselbe elektrische Energiemenge. Überbauung erzeugt nicht mehr Strom, sie verschiebt ihn. Dafür braucht sie einen Gasspeicher, der die Pausen überbrückt.</p>
+  <p class="text" id="ueber-region"></p>
+</section>
+
+<section class="breit paar">
+  <div>
+    <h2>Mehr Leistung oder mehr Speicher?</h2>
+    <p class="text" id="kurve-text">Wird berechnet …</p>
+    <div class="bild"><svg id="kurve" role="img" aria-label="Größte Stromlücke je nach Motorleistung"></svg><div class="tipp" id="kurve-tipp" hidden></div></div>
+  </div>
+  <div>
+    <h2>Das ganze Jahr, nach Größe sortiert</h2>
+    <p class="text">Links stehen die Stunden mit der größten Stromlücke, rechts die mit dem meisten Überschuss.</p>
+    <div class="legende" id="dauer-legende"></div>
+    <div class="bild"><svg id="dauer" role="img" aria-label="Stromlücke aller Stunden des Jahres, der Größe nach sortiert"></svg><div class="tipp" id="dauer-tipp" hidden></div></div>
+  </div>
+</section>
+
+<section class="feld">
+  <div class="breit">
+    <h2>Woher kommt die elektrische Energiemenge aus Biogas?</h2>
+    <p class="text">Die vier Betreiber der großen Stromnetze veröffentlichen, wie viel Strom jede nach dem Erneuerbare-Energien-Gesetz (EEG) geförderte Anlage ins Netz eingespeist hat. Daraus entsteht die elektrische Energiemenge deiner Region in drei Schritten:</p>
+    <ol class="text">
+      <li>Für jede Anlage wird die Menge gelesen, die sie 2025 eingespeist hat.</li>
+      <li>Über ihre Nummer wird sie den Motoren im Marktstammdatenregister zugeordnet. Hat eine Anlage mehrere Motoren, wird die Menge nach deren Leistung aufgeteilt.</li>
+      <li>Alle Motoren der Region zusammen ergeben die elektrische Energiemenge der Region.</li>
+    </ol>
+    <p class="text">Strom, den eine Anlage selbst verbraucht, ist nicht enthalten. Motoren, die erst im Lauf des Jahres 2025 gestartet sind, stehen nur mit einem Teil des Jahres darin.</p>
+    <h3>So setzt sich die elektrische Energiemenge deiner Region zusammen</h3>
+    <div class="scroll"><table id="motoren"></table></div>
+    <h3>Von der elektrischen Energiemenge zur Leistung</h3>
+    <ul class="text" id="rechenweg"></ul>
+    <p class="text" id="biomethan-grenze">Biomethan-Motoren laufen im Modell höchstens so viele Stunden, wie das EEG fördert. Stellst du mehr Biomethan ein, als sie in dieser Zeit verbrauchen können, kommt Leistung dazu.</p>
+  </div>
+</section>
+
+<section class="breit">
+  <details><summary>Zahlen als Tabelle</summary><div class="scroll"><table id="tabelle"></table></div></details>
+  <details><summary>So wird gerechnet</summary>
+    <div class="text">
+      <h3>Stromlücke</h3>
+      <p>Stromlücke = Strombedarf − Windstrom − Solarstrom − Strom aus weiteren Erneuerbaren, für jede Viertelstunde des Jahres. Fachleute nennen das Residuallast. Oft ziehen sie dabei nur Wind- und Solarstrom ab. Ist die Lücke negativ, gibt es mehr erneuerbaren Strom, als die Region braucht.</p>
+      <h3>Strombedarf</h3>
+      <p>Gemessene Verläufe je Landkreis oder Gemeinde gibt es nicht öffentlich. Der Verlauf stammt deshalb vom Verbrauch aus dem öffentlichen Netz in ganz Deutschland. Der Anteil jedes Kreises ergibt sich aus drei Teilen: Haushalte nach Einwohnern, Gewerbe und Dienstleistungen nach Erwerbstätigen, Industrie nach dem gemeldeten Stromverbrauch der Betriebe. Verglichen mit den Zahlen der Bundesnetzagentur für die Bundesländer weicht das im Mittel um 9 % ab.</p>
+      <p id="geheim-text"></p>
+      <p>Für Gemeinden gibt es keine einheitlichen Daten. Der Bedarf des Kreises wird dort nach Einwohnern aufgeteilt. Orte mit viel Industrie brauchen in Wirklichkeit mehr, andere weniger. Strom, den Haushalte und Betriebe selbst erzeugen und verbrauchen, fehlt weitgehend.</p>
+      <h3>Wind und Sonne</h3>
+      <p>Die Anlagen stammen aus dem Marktstammdatenregister. Wie viel sie liefern, folgt der gemessenen Einspeisung in ganz Deutschland. Örtliches Wetter ist nicht enthalten. Einzelne Gemeinden schwanken in Wirklichkeit stärker als hier gezeigt.</p>
+      <h3>Weitere Erneuerbare</h3>
+      <p>Dazu gehören Wasserkraft, Holz, Abfall, Klärgas, Deponiegas, flüssige Biomasse und Geothermie. Gerechnet wird mit dem Strom, den jede Anlage 2025 ins öffentliche Netz eingespeist hat. Zwei Quellen sind geschätzt: Für Wasserkraftwerke über 5 MW und für Müllkraftwerke fehlen vollständige Zahlen je Anlage. Bei ihnen wird die bundesweite Menge nach Leistung verteilt. Einige große Wasserkraftwerke an Rhein, Inn und Donau teilt sich Deutschland mit der Schweiz, Frankreich oder Österreich. Sie zählen nur mit dem deutschen Anteil, meist der Hälfte.</p>
+      <p>Wasserkraft folgt dem gemessenen Verlauf in ganz Deutschland, mit trockenen und nassen Jahren. Alle anderen Quellen laufen in der Rechnung das ganze Jahr gleichmäßig. Sie könnten sich zum Teil auch nach dem Bedarf richten, das ist nicht berücksichtigt.</p>
+      <h3>Deckung des Strombedarfs</h3>
+      <p>Gezählt wird für jede Viertelstunde, wie viel des Bedarfs Sonne, Wind, weitere Erneuerbare, Biogas und Biomethan in diesem Moment decken. Überschüsse zählen nicht mit. Große Batteriespeicher können einen Teil davon aufnehmen und später liefern, wenn du sie mitrechnen lässt. Die Jahresrechnung vergleicht dagegen nur die Summen und kann über 100 % liegen. Windparks auf See sind nicht enthalten.</p>
+      <h3>Biogas und Biomethan</h3>
+      <p>Gerechnet wird mit den vorhandenen Motoren und der elektrischen Energiemenge, die sie 2025 eingespeist haben. Wie sie zustande kommt, steht im Abschnitt „Woher kommt die elektrische Energiemenge aus Biogas?“. Biomethan ist aufbereitetes Biogas aus dem Gasnetz. Es lässt sich im Modell beliebig lange aufheben. Seine Laufzeit bleibt immer höchstens so lang, wie sie gefördert wird. Stellst du mehr Biomethan ein, steigt deshalb die Leistung.</p>
+      <h3>Gasspeicher</h3>
+      <p>Biogas entsteht gleichmäßig rund um die Uhr. Der Speicher füllt sich, wenn die Motoren weniger verbrauchen, als nachkommt. Nach einer vollständigen Entleerung dauert es bei stehenden Motoren genau die eingestellte Speicherzeit, bis er wieder voll ist. Zwei volle Entleerungen direkt nacheinander sind nicht möglich.</p>
+      <h3>Große Batteriespeicher</h3>
+      <p>Auf Wunsch rechnet das Programm mit den vorhandenen Batteriespeichern über 1 MWh. Sie kommen nach Biogas und Biomethan zum Einsatz und verkleinern zuerst die größte Stromlücke, danach den fehlenden Strom. Dafür laden sie Überschüsse. Reichen die nicht, laden sie vor einer großen Lücke auch dann, wenn schon Strom fehlt.</p>
+      <p>Von 100 geladenen Kilowattstunden kommen 85 zurück. Dieser Wert gilt für den ganzen Speicher einschließlich Umrichter und Transformator. Die RWTH Aachen hat ihn an ihrem Großspeicher M5BAT im Stromhandel gemessen, das US-Forschungsinstitut NREL setzt ihn ebenfalls an.</p>
+      <p>In Wirklichkeit richten sich große Speicher nach den Preisen am Strommarkt und nicht nach der Lücke einer Region. Heim- und Gewerbespeicher rechnet das Programm nicht mit: Sie dienen vor allem dem Eigenverbrauch, und ihre Wirkung steckt zum Teil schon in den gemessenen Daten.</p>
+      <h3>Betrieb</h3>
+      <p>Das Programm kennt den Verlauf des ganzen Jahres im Voraus und setzt das Gas so ein, dass die Stromlücke möglichst gleichmäßig wird. Echte Anlagen müssen mit Vorhersagen arbeiten. Die Ergebnisse zeigen also, was bestenfalls möglich ist. Stromnetze, Stromhandel mit anderen Regionen, Wärmeversorgung, Wartung und Kosten sind nicht berücksichtigt.</p>
+      <h3>Fachbegriffe</h3>
+      <p>Megawatt (MW) misst, wie viel Leistung in einem Moment gebraucht oder geliefert wird. Gigawattstunden (GWh) messen elektrische Energiemengen über die Zeit. Laufzeit: Volllaststunden pro Jahr. Überbauung: installierte Leistung geteilt durch die Leistung, die bei gleichmäßigem Betrieb rund um die Uhr nötig wäre.</p>
+    </div>
+  </details>
+</section>
+</main>
+
+<footer><div class="breit klein" id="quellen"></div>
+<!-- Nach Freigabe durch die Hochschule einkommentieren
+<nav class="breit klein recht" aria-label="Rechtliches"><a href="https://www.fh-muenster.de/de/impressum">Impressum</a> <a href="https://www.fh-muenster.de/de/datenschutzerklaerung">Datenschutz</a> <a href="https://www.fh-muenster.de/de/barrierefreiheit">Barrierefreiheit</a></nav>
+-->
+</footer>
+<script src="kern.js"></script>
+<script src="daten/kreise.js"></script>
+<script src="daten/weitere.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+# Kreise, die es in der Destatis-Tabelle (Stand 31.12.2024) noch nicht gibt. Die Einwohner werden vom
+# bisherigen Kreis abgezogen. Quelle: Destatis, Gemeinden am 31.12.2024 (Hanau, seit 2026 kreisfrei).
+ags,einwohner,bisher_in
+06415,97956,06435
